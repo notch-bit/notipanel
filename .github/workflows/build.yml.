@@ -1,0 +1,22 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Android tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
+      - name: Unpack source
+        run: unzip -o NewShade-github.zip -d app
+      - name: Build
+        run: sh app/build.sh
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NewShade-apk
+          path: app/out/NewShade.apk
